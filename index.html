@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OveD.co · Portafolio de servicios</title>
+<meta name="claude:search" content="Portafolio web personal de un desarrollador de aplicaciones con IA y gestor cultural: servicios, habilidades, catálogo de proyectos de software con estado de desarrollo y formulario de contacto. Fondo azul noche con rejilla de puntos y un panal de hexágonos que agrupa los proyectos. Incluye un panel administrativo para editar el contenido sin tocar código.">
+<meta name="description" content="Desarrollo de aplicaciones con IA, automatización de procesos y gestión de proyectos culturales. Bello, Antioquia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: técnico y cercano; seguro, sin exageraciones.
+   IDEA: un tablero de ingeniería nocturno; cada proyecto es una celda de un panal encendido.
+   PICTURE: panal SVG de 8 hexágonos con color por estado, clicables, sobre rejilla de puntos.
+   COLOUR and TYPE: azul noche #06111d, marino #031d42, casi negro #000c0e; acento azul cielo #6cc2ff. Space Grotesk + Inter.
+   LAYOUT: barra fija, héroe en dos columnas que se apila en móvil, bandas a todo lo ancho, máx. 1200px. */
+:root{color-scheme:dark;--bg:#06111d;--deep:#000c0e;--navy:#031d42;--card:#0a1b33;--line:#1b3358;--ink:#e8f0fb;--mut:#9cb0cc;--acc:#6cc2ff;--acc2:#a8dcff;
+--idea:#8b9bb4;--desarrollo:#f2b84b;--beta:#b99bff;--produccion:#4fd1a5;--terminado:#6cc2ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--acc)}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.dots{background-image:radial-gradient(rgba(108,194,255,.13) 1px,transparent 1.2px);background-size:14px 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#04132a;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc);background:rgba(108,194,255,.08)}
+.btn svg,.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sec-h{max-width:720px;margin-bottom:36px}
+.sec-h h2{font-size:clamp(30px,4vw,44px)}
+.sec-h p{color:var(--mut);margin:12px 0 0;font-size:17px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:#071629;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--navy);border:1px solid var(--acc);padding:12px 20px;border-radius:12px;z-index:90;transition:transform .3s;max-width:90vw}
+.toast.on{transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ SITIO PÚBLICO ============ -->
+<div id="sitio">
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(0,12,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo svg{width:34px;height:34px}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{color:var(--mut);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px}
+.nav nav a:hover{color:var(--ink);background:rgba(108,194,255,.08)}
+@media(max-width:900px){.nav nav{display:none}.nav nav.open{display:flex;flex-direction:column;width:100%;order:3}}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:44px;height:44px;cursor:pointer}
+@media(max-width:900px){.menu{display:inline-grid;place-items:center}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 40 40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#031d42" stroke="#6cc2ff" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#e8f0fb">OD</text></svg><span id="navNombre">OveD.co</span></a>
+    <button class="menu" id="btnMenu" aria-label="Abrir menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="menu">
+      <a href="#servicios">Servicios</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a><a href="#barakah">Caso Barakah</a><a href="#trayectoria">Trayectoria</a>
+    </nav>
+    <a class="btn" href="#contacto">Solicitar servicio</a>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--deep) 0%,var(--navy) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);margin:14px 0 16px}
+.hero .rol{color:var(--acc2);font-weight:600;font-size:17px;min-height:1.6em}
+.hero .rol span{border-right:2px solid var(--acc);padding-right:3px}
+.hero p.lead{color:var(--mut);font-size:18px;max-width:560px;margin:0 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.panal{width:100%;max-width:520px;justify-self:center;overflow:visible}
+.panal .hx{cursor:pointer;transition:transform .25s;transform-box:fill-box;transform-origin:center}
+.panal .hx:hover,.panal .hx:focus{transform:scale(1.07);outline:none}
+.panal .hx polygon{fill:#071a36;stroke-width:2}
+.panal .hx:hover polygon,.panal .hx:focus polygon{fill:#0c2a52}
+.panal text{font-family:"Space Grotesk",sans-serif;pointer-events:none}
+.panal .glow{animation:latido 3.2s ease-in-out infinite}
+@keyframes latido{50%{opacity:.25}}
+.leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:8px;font-size:13px;color:var(--mut)}
+.leyenda b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.panal{max-width:420px}}
+</style>
+<section class="band hero dots" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="pill" style="color:var(--produccion)">Disponible para proyectos</span>
+      <h1 id="hNombre"></h1>
+      <div class="rol" aria-live="polite"><span id="hRol"></span></div>
+      <p class="lead" id="hResumen"></p>
+      <div class="ctas">
+        <a class="btn" href="#contacto"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></svg>Cuéntame tu proyecto</a>
+        <a class="btn ghost" id="hWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</a>
+        <a class="btn ghost" href="#proyectos">Ver proyectos</a>
+      </div>
+    </div>
+    <div>
+      <svg class="panal" id="panal" viewBox="0 0 420 320" role="group" aria-label="Panal de proyectos: toca una celda para ver el detalle"></svg>
+      <div class="leyenda" id="leyenda"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.cifras{background:var(--deep);border-block:1px solid var(--line)}
+.cifras .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cifra b{display:block;font:700 clamp(32px,4.5vw,48px)/1 "Space Grotesk",sans-serif;color:var(--acc)}
+.cifra span{color:var(--mut);font-size:15px}
+@media(max-width:700px){.cifras .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band cifras" style="padding-block:36px"><div class="wrap" id="cifras"></div></section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.serv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s}
+.serv:hover{border-color:var(--acc);transform:translateY(-4px)}
+.serv .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:var(--acc);border:1px solid var(--line)}
+.serv .ic svg{width:26px;height:26px}
+.serv h3{font-size:21px}
+.serv p{color:var(--mut);margin:0}
+.serv ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}
+.serv .btn{margin-top:auto;align-self:flex-start}
+</style>
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2>Servicios</h2><p>Soluciones digitales y de gestión pensadas para que tu proyecto funcione, se vea bien y se pueda medir.</p></div>
+    <div class="grid3" id="listaServicios"></div>
+  </div>
+</section>
+
+<style>
+.habs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.hab{position:relative;background:linear-gradient(160deg,var(--navy),var(--card));border:1px solid var(--line);border-radius:16px;padding:22px;overflow:hidden}
+.hab::after{content:"";position:absolute;inset:auto -40px -40px auto;width:120px;height:120px;background:radial-gradient(var(--acc) 0,transparent 70%);opacity:.12;transition:opacity .3s}
+.hab:hover::after{opacity:.35}
+.hab .top{display:flex;gap:12px;align-items:center;margin-bottom:10px;color:var(--acc)}
+.hab .top svg{width:28px;height:28px}
+.hab h3{font-size:18px;color:var(--ink)}
+.hab p{color:var(--mut);margin:0 0 12px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:3px 9px;border-radius:7px;background:rgba(108,194,255,.09);color:var(--acc2);border:1px solid rgba(108,194,255,.2)}
+</style>
+<section class="band dots" id="habilidades" style="background-color:var(--deep)">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2>Habilidades</h2><p>Lo que sé hacer, con la evidencia de dónde lo he aplicado.</p></div>
+    <div class="habs" id="listaHabilidades"></div>
+  </div>
+</section>
+
+<style>
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtros button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 15px Inter,sans-serif;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--acc);color:#04132a;border-color:var(--acc)}
+.proys{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.proy{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .25s,border-color .25s}
+.proy:hover{transform:translateY(-4px);border-color:var(--acc)}
+.proy .cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.proy small{color:var(--mut);font-size:13px}
+.proy h3{font-size:22px}
+.proy p{margin:0;color:var(--mut);font-size:15px}
+.proy .mas{color:var(--acc);font-weight:600;font-size:14px;margin-top:auto}
+.vacio{color:var(--mut);padding:30px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+@media(max-width:400px){.proys{grid-template-columns:1fr}}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2>Catálogo de proyectos</h2><p>Aplicaciones, software y plataformas que he diseñado y desarrollado con apoyo de inteligencia artificial. Filtra por estado.</p></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado"></div>
+    <div class="proys" id="listaProyectos"></div>
+  </div>
+</section>
+
+<style>
+.bk{background:linear-gradient(135deg,var(--navy),var(--deep));border-block:1px solid var(--line)}
+.bk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.bk h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.bk p{color:var(--mut)}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mod{background:rgba(6,17,29,.7);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mod h4{font-size:16px;margin-bottom:4px}
+.mod p{margin:0;font-size:14px}
+.logros{list-style:none;padding:0;margin:20px 0}
+.logros li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
+.logros li::before{content:"";position:absolute;left:4px;top:18px;width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--acc)}
+@media(max-width:820px){.bk .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.mods{grid-template-columns:1fr}}
+</style>
+<section class="band bk" id="barakah">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="pill" style="color:var(--produccion)">Proyecto destacado</span>
+      <h2 style="margin-top:14px">Ecosistema digital Barakah</h2>
+      <p id="bkIntro"></p>
+      <ul class="logros" id="bkLogros"></ul>
+      <a class="btn" href="#contacto" data-serv="Desarrollo de aplicaciones con IA">Quiero algo así para mi organización</a>
+    </div>
+    <div class="mods" id="bkModulos"></div>
+  </div>
+</section>
+
+<style>
+.linea{position:relative;margin-left:10px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:22px}
+.hito{position:relative}
+.hito::before{content:"";position:absolute;left:-36px;top:6px;width:14px;height:14px;border-radius:4px;transform:rotate(45deg);background:var(--bg);border:2px solid var(--acc)}
+.hito.f::before{border-color:var(--beta)}
+.hito small{color:var(--acc2);font-weight:600}
+.hito h3{font-size:19px;margin:4px 0}
+.hito p{margin:0;color:var(--mut);font-size:15px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cols2 h3.t{font-size:22px;margin-bottom:20px}
+@media(max-width:760px){.cols2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="trayectoria">
+  <div class="wrap">
+    <div class="sec-h reveal"><h2>Trayectoria</h2><p>Experiencia profesional y formación.</p></div>
+    <div class="cols2">
+      <div><h3 class="t">Experiencia</h3><div class="linea" id="lineaExp"></div></div>
+      <div><h3 class="t">Formación</h3><div class="linea" id="lineaFor"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contacto{background:var(--deep)}
+.contacto .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+.canales{display:grid;gap:12px;margin-top:24px}
+.canal{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:var(--card)}
+.canal:hover{border-color:var(--acc)}
+.canal svg{color:var(--acc)}
+.canal small{display:block;color:var(--mut);font-size:13px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.form .fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.ok{display:none;padding:16px;border-radius:12px;border:1px solid var(--produccion);color:var(--ink)}
+.trampa{position:absolute;left:-9999px}
+@media(max-width:820px){.contacto .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.form .fila{grid-template-columns:1fr}}
+</style>
+<section class="band contacto dots" id="contacto">
+  <div class="wrap">
+    <div class="reveal">
+      <h2 style="font-size:clamp(30px,4vw,44px)">Hablemos de tu proyecto</h2>
+      <p style="color:var(--mut);font-size:17px">Escríbeme qué necesitas. Te respondo con una propuesta clara de alcance, tiempos y costos.</p>
+      <div class="canales" id="canales"></div>
+    </div>
+    <form class="form" id="formContacto" novalidate>
+      <div class="fila">
+        <div><label for="cNombre">Nombre *</label><input id="cNombre" name="nombre" required autocomplete="name"></div>
+        <div><label for="cCorreo">Correo *</label><input id="cCorreo" name="correo" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="fila">
+        <div><label for="cTel">Teléfono o WhatsApp</label><input id="cTel" name="telefono" type="tel" autocomplete="tel"></div>
+        <div><label for="cServ">Servicio de interés</label><select id="cServ" name="servicio"></select></div>
+      </div>
+      <div><label for="cMsg">Cuéntame tu proyecto *</label><textarea id="cMsg" name="mensaje" required maxlength="2000"></textarea></div>
+      <input class="trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="cAcepto" required><span>Autorizo el tratamiento de mis datos para responder esta solicitud (Ley 1581 de 2012).</span></label>
+      <button class="btn" type="submit" id="btnEnviar"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg>Enviar solicitud</button>
+      <div class="ok" id="okContacto" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);background:var(--deep);padding:28px max(5vw,16px);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer a{color:var(--mut)}
+.wa-flot{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.wa-flot svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2}
+</style>
+<footer><div class="wrap"><span id="pie"></span><span><a href="#proyectos">Proyectos</a> · <a href="#contacto">Contacto</a> · <a href="#admin">Administrar</a></span></div></footer>
+<a class="wa-flot" id="waFlot" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.5 4 4.5l1.2-1.2 2 1-.5 1.6c-3.4 0-7-3.6-7-7l1.6-.5 1 2z"/></svg></a>
+
+<style>
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,8,14,.78);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.caja{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:clamp(20px,4vw,34px);position:relative}
+.caja h3{font-size:28px;margin:10px 0 6px}
+.caja h4{font-size:15px;color:var(--acc2);margin:18px 0 6px}
+.caja p{margin:0;color:var(--ink)}
+.cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitulo"><div class="caja" id="mCaja"></div></div>
+</div>
+
+<!-- ============ PANEL ADMINISTRATIVO ============ -->
+<div id="panel" hidden>
+<style>
+#panel{min-height:100vh;background:var(--deep)}
+.login{min-height:100vh;display:grid;place-items:center;padding:16px}
+.login form{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;gap:16px}
+.adm{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.side .logo{margin:0 8px 18px}
+.side button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--mut);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.side button:hover{color:var(--ink);background:rgba(108,194,255,.08)}
+.side button.act{background:var(--acc);color:#04132a}
+.side .bottom{margin-top:auto;display:grid;gap:4px}
+.main{padding:clamp(18px,3vw,36px);display:grid;gap:22px;align-content:start}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mtop h1{font-size:28px}
+.modo{font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid var(--desarrollo);color:var(--desarrollo)}
+.modo.real{border-color:var(--produccion);color:var(--produccion)}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.tj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.tj b{display:block;font:700 34px "Space Grotesk",sans-serif;color:var(--acc)}
+.tj span{color:var(--mut);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.5vw,22px)}
+.tabla{width:100%;border-collapse:collapse;font-size:15px}
+.tabla th{text-align:left;color:var(--mut);font-weight:500;font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+.tabla td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.acc{display:flex;gap:4px;flex-wrap:wrap}
+.ib{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.ib:hover{border-color:var(--acc)}.ib.del:hover{border-color:#ff7a7a;color:#ff7a7a}
+.ib svg{width:18px;height:18px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.campos .full{grid-column:1/-1}
+.aviso{font-size:13px;color:var(--desarrollo);margin-top:4px}
+.falta{display:inline-block;font-size:12px;color:var(--desarrollo);border:1px solid var(--desarrollo);border-radius:6px;padding:1px 6px;margin-top:4px}
+.fila-btn{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){.adm{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;padding:10px}.side .logo{display:none}.side .bottom{margin:0;display:flex}.campos{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}}
+</style>
+<div class="login" id="vLogin">
+  <form id="formLogin">
+    <h2>Panel del portafolio</h2>
+    <p style="color:var(--mut);margin:0" id="loginNota"></p>
+    <div><label for="lClave">Clave de administración</label><input id="lClave" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Entrar</button>
+    <a href="#inicio" style="font-size:14px">Volver al sitio</a>
+  </form>
+</div>
+<div class="adm" id="vAdm" hidden>
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"></main>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===================== CONFIGURACIÓN =====================
+   API_URL: pega aquí la URL /exec de tu Apps Script "Portafolio Oved".
+   Si queda vacía, el sitio funciona en MODO DE PRUEBA: los cambios del panel
+   y los mensajes se guardan solo en este navegador (clave del panel: demo). */
+const API_URL = '';
+const CLAVE_DEMO = 'demo';
+const K_CONT = 'pf_contenido_v1', K_MSG = 'pf_mensajes_v1';
+
+const ESTADOS = {idea:'Idea',desarrollo:'En desarrollo',beta:'Beta',produccion:'En producción',terminado:'Terminado'};
+
+const ICON = {
+ ia:'M12 4a3 3 0 0 0-5.8 1A3 3 0 0 0 4 10a3 3 0 0 0 1 5.5A3 3 0 0 0 9 19.5a3 3 0 0 0 3-1V4zM12 4a3 3 0 0 1 5.8 1A3 3 0 0 1 20 10a3 3 0 0 1-1 5.5 3 3 0 0 1-4 4 3 3 0 0 1-3-1',
+ code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16',
+ auto:'M4 7h9M4 17h5M13 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M9 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0M15 17h5',
+ gestion:'M10 6h10M10 12h10M10 18h10M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2 2.3-2.2M4 18l1.2 1.2 2.3-2.2',
+ herramientas:'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16',
+ ecommerce:'M3 4h2l2.5 11h11L21 7H6.2M9 20h.01M18 20h.01',
+ cultura:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6l-5.3 2.8 1.2-6-4.5-4.1 6-.7z',
+ comunicacion:'M3 10v4h4l6 4V6l-6 4zM17 9a4 4 0 0 1 0 6M20 6a8 8 0 0 1 0 12',
+ musica:'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+ equipo:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 5a3 3 0 0 1 0 6M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 14c3.3 0 6 2.7 6 6',
+ eventos:'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4',
+ formacion:'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+ web:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+ wa:'M4 20l1.3-3.9A8 8 0 1 1 8 19z', mail:'M3 6h18v12H3zM3 7l9 6 9-6', tel:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+ in:'M4 4h16v16H4zM8 10v6M8 7v.01M12 16v-6M12 13a2 2 0 0 1 4 0v3', link:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
+ edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', up:'M12 19V5M6 11l6-6 6 6', down:'M12 5v14M6 13l6 6 6-6',
+ plus:'M12 5v14M5 12h14', home:'M3 11l9-7 9 7v9h-6v-6H9v6H3z', inbox:'M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5', user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+ save:'M5 4h11l3 3v13H5zM8 4v5h8M8 20v-6h8v6', out:'M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+ x:'M6 6l12 12M18 6L6 18', capas:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5'
+};
+const svg = (k,c='ico') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]||ICON.capas}"/></svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const toast = (t) => { const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove('on'),3200); };
+
+/* ===================== CONTENIDO INICIAL (desde la hoja de vida ATS v5) ===================== */
+const INICIAL = {
+ perfil:{
+  nombre:'Franky Oved López Rincón', nombreCorto:'OveD.co',
+  roles:['Desarrollador de aplicaciones con IA','Automatización de procesos','Gestor cultural y artístico','Coordinador de proyectos'],
+  resumen:'Diseño y desarrollo aplicaciones que resuelven problemas reales de gestión, producción y comercio. Uno la inteligencia artificial con cerca de 30 años como músico y más de ocho como gestor cultural.',
+  ciudad:'Bello, Antioquia, Colombia', telefono:'300 700 6107', whatsapp:'573007006107', correo:'franklr76@gmail.com',
+  linkedin:'https://www.linkedin.com/in/ovedlr-co', mensajeWa:'Hola Oved, vi tu portafolio y quiero hablar sobre un proyecto.',
+  cifras:[{valor:'30',sufijo:'',texto:'años de trayectoria musical'},{valor:'8',sufijo:'+',texto:'años en gestión cultural'},{valor:'8',sufijo:'',texto:'proyectos de software'},{valor:'23',sufijo:'',texto:'agrupaciones en el festival 2025'}]
+ },
+ servicios:[
+  {id:'s1',icono:'ia',titulo:'Desarrollo de aplicaciones con IA',valor:'Convierto una necesidad de tu negocio u organización en una aplicación web o de escritorio funcional, documentada y lista para usar.',incluye:['Prototipo rápido para validar la idea','Panel administrativo para gestionar sin código','Documentación técnica y funcional'],cta:'Solicitar desarrollo'},
+  {id:'s2',icono:'auto',titulo:'Automatización de procesos',valor:'Elimino tareas repetitivas: formularios que llenan hojas de cálculo, correos y alertas automáticas, reportes que se generan solos.',incluye:['Flujos con Google Workspace y Apps Script','Bases de datos en Sheets y Drive','Alertas por correo, WhatsApp o Telegram'],cta:'Automatizar un proceso'},
+  {id:'s3',icono:'eventos',titulo:'Gestión de proyectos culturales y eventos',valor:'Planeo, coordino y ejecuto proyectos artísticos y eventos con cronograma, presupuesto e indicadores claros.',incluye:['Formulación para estímulos y convocatorias','Logística, producción y programación','Seguimiento e informes de cierre'],cta:'Planear mi proyecto'},
+  {id:'s4',icono:'web',titulo:'Sitios web y plataformas de venta',valor:'Páginas institucionales, boletería en línea, inscripciones y vitrinas de servicios conectadas a pagos y a tu panel.',incluye:['Diseño a la medida y adaptable a celular','Boletas con QR e inscripciones en línea','Publicación con dominio propio'],cta:'Cotizar mi sitio'},
+  {id:'s5',icono:'comunicacion',titulo:'Comunicación y marketing digital',valor:'Estrategia de contenidos, gestión de redes y piezas publicitarias apoyadas en IA para promocionar tus eventos y servicios.',incluye:['Community management','Piezas gráficas y video','Campañas de promoción de eventos'],cta:'Mejorar mi comunicación'},
+  {id:'s6',icono:'ecommerce',titulo:'Investigación de mercado y e-commerce',valor:'Analizo nichos, competencia, proveedores y precios para que lances tu producto digital o tienda con números claros.',incluye:['Análisis de viabilidad financiera','Estudio de competencia y precios','Estructura de producto digital'],cta:'Evaluar mi idea'}
+ ],
+ habilidades:[
+  {id:'h1',icono:'ia',titulo:'Inteligencia artificial aplicada',descripcion:'Uso de modelos de lenguaje para investigar, generar contenidos, prototipar y automatizar.',evidencias:['Modelos de lenguaje','Investigación asistida','Prototipado con IA']},
+  {id:'h2',icono:'code',titulo:'Desarrollo y prototipado',descripcion:'Diseño de aplicaciones y plataformas web y de escritorio, flujos de trabajo y documentación técnica.',evidencias:['Apps web','Software de escritorio','Paneles administrativos']},
+  {id:'h3',icono:'auto',titulo:'Automatización de procesos',descripcion:'Flujos que conectan formularios, bases de datos, correos y alertas sin intervención manual.',evidencias:['Google Apps Script','Google Sheets','Alertas automáticas']},
+  {id:'h4',icono:'gestion',titulo:'Gestión de proyectos',descripcion:'Planeación, cronogramas, seguimiento de indicadores, coordinación de equipos y administración de recursos.',evidencias:['Festival de Danza 2025','Semillas en Movimiento','Cronogramas e indicadores']},
+  {id:'h5',icono:'herramientas',titulo:'Herramientas digitales',descripcion:'Gestión digital de la información y producción de piezas con herramientas de oficina y diseño.',evidencias:['Microsoft Excel','Google Workspace','Canva']},
+  {id:'h6',icono:'ecommerce',titulo:'Comercio electrónico e investigación de mercados',descripcion:'Análisis de precios, competencia, proveedores, logística y viabilidad para Colombia y otros mercados.',evidencias:['Dropshipping','Análisis de competencia','Modelos financieros']},
+  {id:'h7',icono:'cultura',titulo:'Gestión cultural y artística',descripcion:'Organización de eventos, formación y acompañamiento de personas en danzas orientales y Bollywood.',evidencias:['Corporación Barakah','Eventos y festivales','Formación en ritmo']},
+  {id:'h8',icono:'comunicacion',titulo:'Comunicación y community management',descripcion:'Gestión de comunidad y redes, creación de piezas y promoción de eventos y programas.',evidencias:['Facebook','Instagram','YouTube']},
+  {id:'h9',icono:'musica',titulo:'Música',descripcion:'Cerca de 30 años de experiencia, con formación en lectura musical e interpretación.',evidencias:['Guitarra','Bajo eléctrico','Batería','Percusión árabe']},
+  {id:'h10',icono:'equipo',titulo:'Competencias',descripcion:'Liderazgo, pensamiento estratégico y analítico, toma de decisiones y comunicación efectiva.',evidencias:['Liderazgo','Adaptabilidad','Trabajo en equipo']}
+ ],
+ proyectos:[
+  {id:'p1',nombre:'TomaYa',corto:'TomaYa',categoria:'Producción audiovisual',estado:'beta',descripcion:'Teleprompter web para grabar video integrado con OBS Studio (antes llamado Teleprompter Estudio).',paraQue:'Leer el guion mirando a cámara mientras se graba. La versión Pro, en desarrollo, sumará control de escenas de OBS, subtítulos por toma, control remoto desde el celular y seguimiento por voz.',tecnologias:['Aplicación web','OBS Studio'],enlace:'',nota:'En uso propio; versión comercial en preparación.',faltantes:'Tecnologías exactas del código y versión actual. Web comercial en tomaya.app aún sin publicar.',destacado:false},
+  {id:'p2',nombre:'Página web Barakah',corto:'Barakah web',categoria:'Desarrollo web',estado:'produccion',descripcion:'Sitio institucional de la Corporación Cultural y Artística Barakah con inscripciones a clases, programa Semillas en Movimiento, reseñas, blog y políticas de datos.',paraQue:'Presentar la oferta de formación en danza y recibir inscripciones y comentarios en línea, administrados desde un panel.',tecnologias:['React','TypeScript','Cloudflare Pages','Google Apps Script','Google Sheets'],enlace:'https://albarakah.com.co',nota:'',faltantes:'',destacado:true},
+  {id:'p3',nombre:'Portal de los artistas',corto:'Artistas',categoria:'Plataforma de servicios',estado:'desarrollo',descripcion:'Vitrina y sistema de contratación de artistas de Antioquia dentro de la web de Barakah: registro en cuatro pasos con verificación por correo y fichas filtrables por municipio.',paraQue:'Conectar clientes con artistas con contratación segura: PIN de llegada, calificaciones mutuas, botón de emergencia y pagos registrados por la Corporación.',tecnologias:['React','TypeScript','Google Apps Script','Google Sheets','Telegram'],enlace:'',nota:'Vista previa lista; pendiente la prueba con el servidor real.',faltantes:'Prueba de punta a punta y definición de comisiones con el contador.',destacado:false},
+  {id:'p4',nombre:'Brújula',corto:'Brújula',categoria:'Educación y empresa',estado:'beta',descripcion:'Aplicación de evaluación gamificada para empresas y aulas: salas con código QR o enlace, lista de invitados, reloj de tiempo límite y panel del docente o administrador.',paraQue:'Aplicar pruebas de conocimiento en capacitaciones, procesos de ingreso laboral y clases, con resultados recolectados automáticamente.',tecnologias:['HTML','JavaScript','Supabase','Edge Functions','GitHub Pages'],enlace:'',nota:'',faltantes:'Confirmar que corresponde a la app de evaluación gamificada (brujula-app). Pasarela de pago aún en pruebas.',destacado:false},
+  {id:'p5',nombre:'Cuerpo en Sincronía (CUES)',corto:'CUES',categoria:'Formación artística · IA',estado:'desarrollo',descripcion:'Entorno virtual de práctica corporal: el alumno estudia un video de referencia, practica frente a la cámara y recibe una calificación en estrellas con métricas de precisión, sincronía, ritmo y memoria.',paraQue:'Practicar danza en casa con retroalimentación automática. La versión Barakah suma la revisión y la nota de la profesora.',tecnologias:['HTML','JavaScript','MediaPipe Pose','DTW','IndexedDB','Google Apps Script'],enlace:'',nota:'Prototipo v0.9 presentado en la Universidad de Antioquia.',faltantes:'',destacado:true},
+  {id:'p6',nombre:'Onda Studio',corto:'Onda',categoria:'Software de escritorio',estado:'desarrollo',descripcion:'Editor de audio no destructivo para Windows con 50 efectos, variantes de región comparables a ciegas, medidor de sonoridad BS.1770 y proyectos .ond autocontenidos.',paraQue:'Editar, restaurar y masterizar audio con un flujo rápido, como producto comercial de descarga directa.',tecnologias:['C++20','Qt 6','CMake','vcpkg','miniaudio','libsndfile','Inno Setup'],enlace:'',nota:'Versión 0.8.0 con 228 pruebas automáticas.',faltantes:'Nombre definitivo (Onda Studio es provisional). Grabación pendiente.',destacado:false},
+  {id:'p7',nombre:'SincroVoz',corto:'SincroVoz',categoria:'Producción audiovisual',estado:'produccion',descripcion:'Aplicación de escritorio que corrige el desfase entre voz y video, quita el ruido de fondo, recorta y normaliza el audio a −14 LUFS.',paraQue:'Entregar videos para redes y producción con la voz en sincronía, sin edición manual cuadro a cuadro.',tecnologias:['Python','FFmpeg','Lemon Squeezy','GitHub Pages','Cloudflare'],enlace:'https://sincrovoz.com',nota:'Versión 2.6.1 para Windows, licencia de pago único.',faltantes:'',destacado:true},
+  {id:'p9',nombre:'Barakah Radio',corto:'Radio',categoria:'Medios y producción audiovisual',estado:'produccion',descripcion:'Emisora online 24 horas de la Corporación Barakah, con música árabe, Bollywood y 80s, y una locutora virtual que presenta la programación.',paraQue:'Llevar la música y la cultura de Barakah a la audiencia en línea, con programación por franjas, cuñas de los eventos y un reproductor integrado en la página web.',tecnologias:['AzuraCast','Icecast','Liquidsoap','RadioBOSS','HTML','JavaScript','Cloudflare Pages','ElevenLabs'],enlace:'https://radio.albarakah.com.co',nota:'En transmisión desde noviembre de 2026; apertura oficial el 13 de noviembre de 2026.',faltantes:'Confirmar cómo mostrar los trámites de derechos de autor (pendientes en diciembre de 2026) antes de publicar la ficha.',destacado:false},
+  {id:'p8',nombre:'Plataforma de boletería Barakah',corto:'Boletería',categoria:'E-commerce y eventos',estado:'produccion',descripcion:'Venta de boletas en línea con entrada digital, código QR, PDF y correo, más un modo portería para validar ingresos con el celular.',paraQue:'Vender y controlar el aforo de los eventos de la Corporación sin costo de servidor. Primer evento: RESPIRA, en el Teatro Galeón de Bello.',tecnologias:['HTML','JavaScript','GitHub Pages','Google Apps Script','Google Sheets'],enlace:'',nota:'En funcionamiento desde noviembre de 2026.',faltantes:'',destacado:false}
+ ],
+ barakah:{
+  intro:'Desde 2017 coordino la Corporación Cultural y Artística Barakah en Bello. Sobre esa experiencia construí un ecosistema digital propio que hoy maneja la venta de boletas, las inscripciones, la web institucional y la firma de documentos desde un solo panel administrativo.',
+  logros:['Operación del XXV Festival Nacional de Danza “Argiro de Jesús Ochoa” 2025: 6 actividades en 6 días y 23 agrupaciones','“Semillas en Movimiento”, ganador de estímulos municipales de Bello en 2025 y 2026','Community manager de la Corporación desde 2020'],
+  modulos:[{t:'Panel administrativo',d:'Boletería, inscripciones, página web y firmas en un mismo lugar.'},{t:'Boletería',d:'Boletas con QR, PDF, correo y modo portería.'},{t:'Inscripciones',d:'Clases y Semillas en Movimiento con confirmación de pago.'},{t:'Página web y blog',d:'Sitio institucional con reseñas moderadas.'},{t:'Firma electrónica',d:'Contratos y cuentas de cobro con trazabilidad.'},{t:'Portal de los artistas',d:'Vitrina y contratación segura de artistas.'}]
+ },
+ trayectoria:[
+  {id:'t1',tipo:'experiencia',periodo:'2017 – actualidad',titulo:'Gestor cultural y artístico / Coordinador de proyectos',lugar:'Corporación Cultural y Artística Barakah · Bello',detalle:'Gestión cultural y formativa en danzas orientales y Bollywood; coordinación de proyectos, eventos y equipos.'},
+  {id:'t2',tipo:'experiencia',periodo:'2020 – actualidad',titulo:'Community manager',lugar:'Corporación Cultural y Artística Barakah',detalle:'Redes sociales, piezas de contenido y promoción de eventos, programas y proyectos.'},
+  {id:'t3',tipo:'experiencia',periodo:'2026 – actualidad',titulo:'Desarrollador de aplicaciones con IA',lugar:'Proyectos propios',detalle:'Diseño, prototipado y documentación de aplicaciones; automatización de procesos e investigación de viabilidad.'},
+  {id:'t4',tipo:'experiencia',periodo:'2026 – actualidad',titulo:'Gestor de proyecto de e-commerce',lugar:'Emprendimiento digital',detalle:'Investigación de nichos, productos, proveedores y precios; estrategia de marca y promoción con IA.'},
+  {id:'t5',tipo:'experiencia',periodo:'~30 años',titulo:'Músico',lugar:'Trayectoria independiente',detalle:'Guitarra, bajo eléctrico, batería y percusión árabe.'},
+  {id:'t6',tipo:'formacion',periodo:'En curso',titulo:'Diplomado: Marketing e Inteligencia Artificial desde Cero',lugar:'Comfama – Cesde – e-core · 159 horas',detalle:''},
+  {id:'t7',tipo:'formacion',periodo:'2026',titulo:'Gestión de la información con Microsoft Excel',lugar:'Comfama – Cesde · 40 horas',detalle:''},
+  {id:'t8',tipo:'formacion',periodo:'2026',titulo:'I.A. y transformación digital en el mundo empresarial',lugar:'Comfama – UCO · 20 horas',detalle:''},
+  {id:'t9',tipo:'formacion',periodo:'2021',titulo:'Diplomado en Marketing Digital',lugar:'Comfenalco',detalle:''},
+  {id:'t10',tipo:'formacion',periodo:'2004',titulo:'Tecnología en Publicidad',lugar:'Tecnológica de Colombia ATEC · Medellín',detalle:''}
+ ]
+};
+
+let C = JSON.parse(JSON.stringify(INICIAL));
+let filtro = 'todos';
+let token = '';
+
+/* ===================== DATOS ===================== */
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k,v); return true; } catch(e) { return false; } };
+async function api(accion, datos={}) {
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({accion, token, ...datos})});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Error del servidor'); return j;
+}
+function completar(c) { // asegura que no falten secciones si el contenido guardado es viejo
+  const o = Object.assign(JSON.parse(JSON.stringify(INICIAL)), c || {});
+  o.perfil = Object.assign({}, INICIAL.perfil, o.perfil || {}); o.barakah = Object.assign({}, INICIAL.barakah, o.barakah || {});
+  return o;
+}
+async function cargar() {
+  if (API_URL) { try { const r = await fetch(API_URL + '?accion=contenido'); const j = await r.json(); if (j.ok && j.contenido) C = completar(j.contenido); } catch(e) { console.warn('Sin servidor, uso contenido local', e); } }
+  else { const s = lsGet(K_CONT); if (s) try { C = completar(JSON.parse(s)); } catch(e) {} }
+}
+async function guardar() {
+  if (API_URL) { await api('guardar', {contenido:C}); }
+  else if (!lsSet(K_CONT, JSON.stringify(C))) throw new Error('Este navegador no permite guardar.');
+  pintarSitio();
+}
+
+/* ===================== SITIO ===================== */
+const waLink = (txt) => `https://wa.me/${encodeURIComponent(C.perfil.whatsapp)}?text=${encodeURIComponent(txt || C.perfil.mensajeWa)}`;
+function pintarSitio() {
+  const P = C.perfil;
+  $('navNombre').textContent = P.nombreCorto; $('hNombre').textContent = P.nombre; $('hResumen').textContent = P.resumen;
+  $('hWa').href = waLink(); $('waFlot').href = waLink();
+  $('cifras').innerHTML = (P.cifras||[]).map(c => `<div class="cifra"><b data-n="${esc(c.valor)}" data-s="${esc(c.sufijo)}">${esc(c.valor)}${esc(c.sufijo)}</b><span>${esc(c.texto)}</span></div>`).join('');
+  $('listaServicios').innerHTML = C.servicios.map(s => `<article class="serv reveal"><div class="ic">${svg(s.icono)}</div><h3>${esc(s.titulo)}</h3><p>${esc(s.valor)}</p><ul>${(s.incluye||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn" href="#contacto" data-serv="${esc(s.titulo)}">${esc(s.cta||'Solicitar')}</a></article>`).join('');
+  $('listaHabilidades').innerHTML = C.habilidades.map(h => `<article class="hab reveal"><div class="top">${svg(h.icono)}<h3>${esc(h.titulo)}</h3></div><p>${esc(h.descripcion)}</p><div class="tags">${(h.evidencias||[]).map(e=>`<span class="tag">${esc(e)}</span>`).join('')}</div></article>`).join('');
+  const usados = [...new Set(C.proyectos.map(p=>p.estado))];
+  $('filtros').innerHTML = [['todos',`Todos (${C.proyectos.length})`], ...Object.keys(ESTADOS).filter(k=>usados.includes(k)).map(k=>[k,`${ESTADOS[k]} (${C.proyectos.filter(p=>p.estado===k).length})`])]
+    .map(([k,t]) => `<button type="button" data-f="${k}" aria-pressed="${filtro===k}">${esc(t)}</button>`).join('');
+  pintarProyectos(); pintarPanal();
+  const B = C.barakah;
+  $('bkIntro').textContent = B.intro;
+  $('bkLogros').innerHTML = (B.logros||[]).map(l=>`<li>${esc(l)}</li>`).join('');
+  $('bkModulos').innerHTML = (B.modulos||[]).map(m=>`<div class="mod reveal"><h4>${esc(m.t)}</h4><p>${esc(m.d)}</p></div>`).join('');
+  const hito = t => `<div class="hito ${t.tipo==='formacion'?'f':''}"><small>${esc(t.periodo)}</small><h3>${esc(t.titulo)}</h3><p>${esc(t.lugar)}${t.detalle?'<br>'+esc(t.detalle):''}</p></div>`;
+  $('lineaExp').innerHTML = C.trayectoria.filter(t=>t.tipo!=='formacion').map(hito).join('');
+  $('lineaFor').innerHTML = C.trayectoria.filter(t=>t.tipo==='formacion').map(hito).join('');
+  $('canales').innerHTML = `<a class="canal" href="${esc(waLink())}" target="_blank" rel="noopener">${svg('wa')}<span>WhatsApp<small>${esc(P.telefono)}</small></span></a>
+    <a class="canal" href="mailto:${esc(P.correo)}">${svg('mail')}<span>Correo<small>${esc(P.correo)}</small></span></a>
+    ${P.linkedin?`<a class="canal" href="${esc(P.linkedin)}" target="_blank" rel="noopener">${svg('in')}<span>LinkedIn<small>${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/,''))}</small></span></a>`:''}
+    <div class="canal">${svg('home')}<span>Ubicación<small>${esc(P.ciudad)}</small></span></div>`;
+  $('cServ').innerHTML = '<option value="">Elige una opción</option>' + C.servicios.map(s=>`<option>${esc(s.titulo)}</option>`).join('') + '<option>Otro</option>';
+  $('pie').textContent = `© ${new Date().getFullYear()} ${P.nombre} · ${P.ciudad}`;
+  observar(); rotarRol();
+}
+function pintarProyectos() {
+  const L = C.proyectos.filter(p => filtro==='todos' || p.estado===filtro);
+  $('listaProyectos').innerHTML = L.length ? L.map(p => `<button type="button" class="proy reveal in" data-p="${esc(p.id)}"><div class="cab"><small>${esc(p.categoria)}</small><span class="pill" style="color:var(--${esc(p.estado)})">${esc(ESTADOS[p.estado]||p.estado)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="tags">${(p.tecnologias||[]).slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${(p.tecnologias||[]).length>4?`<span class="tag">+${p.tecnologias.length-4}</span>`:''}</div><span class="mas">Ver detalle →</span></button>`).join('') : '<div class="vacio">No hay proyectos con este estado.</div>';
+}
+function pintarPanal() {
+  const pos = [[110,70],[210,70],[310,70],[160,157],[260,157],[110,244],[210,244],[310,244],[360,157]], r = 54;
+  const hex = (x,y,rr) => [[0,-1],[.866,-.5],[.866,.5],[0,1],[-.866,.5],[-.866,-.5]].map(([a,b])=>`${(x+a*rr).toFixed(1)},${(y+b*rr).toFixed(1)}`).join(' ');
+  let s = `<polygon points="${hex(60,157,r)}" fill="none" stroke="#1b3358" stroke-dasharray="4 5"/>`;
+  C.proyectos.slice(0,9).forEach((p,i) => {
+    const [x,y] = pos[i], col = `var(--${p.estado})`;
+    s += `<g class="hx" tabindex="0" role="button" data-p="${esc(p.id)}" aria-label="${esc(p.nombre)}, ${esc(ESTADOS[p.estado]||'')}">
+      <polygon class="glow" points="${hex(x,y,r+5)}" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width="5" style="animation-delay:${i*.4}s"/>
+      <polygon points="${hex(x,y,r)}" stroke="${col}"/>
+      <circle cx="${x}" cy="${y-22}" r="4" fill="${col}"/>
+      <text x="${x}" y="${y+4}" text-anchor="middle" font-size="14" font-weight="700" fill="#e8f0fb">${esc((p.corto||p.nombre).slice(0,12))}</text>
+      <text x="${x}" y="${y+22}" text-anchor="middle" font-size="10.5" fill="#9cb0cc">${esc(ESTADOS[p.estado]||'')}</text></g>`;
+  });
+  $('panal').innerHTML = s;
+  const usados = [...new Set(C.proyectos.map(p=>p.estado))];
+  $('leyenda').innerHTML = Object.keys(ESTADOS).filter(k=>usados.includes(k)).map(k=>`<span><b style="background:var(--${k})"></b>${ESTADOS[k]}</span>`).join('');
+}
+function abrirProyecto(id) {
+  const p = C.proyectos.find(x=>x.id===id); if (!p) return;
+  $('mCaja').innerHTML = `<button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${svg('x')}</button>
+    <span class="pill" style="color:var(--${esc(p.estado)})">${esc(ESTADOS[p.estado]||p.estado)}</span>
+    <h3 id="mTitulo">${esc(p.nombre)}</h3><small style="color:var(--mut)">${esc(p.categoria)}</small>
+    <h4>Qué es</h4><p>${esc(p.descripcion)}</p><h4>Para qué sirve</h4><p>${esc(p.paraQue)}</p>
+    <h4>Tecnologías</h4><div class="tags">${(p.tecnologias||[]).length?p.tecnologias.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'<span style="color:var(--mut)">Por documentar</span>'}</div>
+    ${p.nota?`<h4>Estado actual</h4><p>${esc(p.nota)}</p>`:''}
+    <div class="fila-btn" style="margin-top:24px">${p.enlace?`<a class="btn ghost" href="${esc(p.enlace)}" target="_blank" rel="noopener">${svg('link')}Visitar</a>`:''}<a class="btn" href="#contacto" data-serv="Desarrollo de aplicaciones con IA" data-cerrar>Quiero un proyecto así</a></div>`;
+  $('modal').classList.add('on'); $('mCaja').querySelector('.cerrar').focus();
+}
+const cerrarModal = () => $('modal').classList.remove('on');
+
+let obs;
+function observar() {
+  if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')); return; }
+  obs = obs || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(e=>obs.observe(e));
+  const cobs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cobs.disconnect();
+    document.querySelectorAll('.cifra b').forEach(b => { const n = parseInt(b.dataset.n,10); if (isNaN(n)) return; let i=0; const t=setInterval(()=>{ i=Math.min(n,i+Math.ceil(n/30)); b.textContent=i+b.dataset.s; if(i>=n) clearInterval(t); },40); });
+  }), {threshold:.5});
+  cobs.observe($('cifras'));
+}
+function rotarRol() {
+  clearTimeout(rotarRol.t); const roles = C.perfil.roles||[]; if (!roles.length) return;
+  let i=0, j=0, borrando=false; const el=$('hRol');
+  const paso = () => { const r = roles[i%roles.length];
+    if (!borrando) { j++; el.textContent=r.slice(0,j); if (j>=r.length){borrando=true; rotarRol.t=setTimeout(paso,1800); return;} }
+    else { j--; el.textContent=r.slice(0,j); if (j<=0){borrando=false; i++;} }
+    rotarRol.t=setTimeout(paso, borrando?28:55); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) el.textContent = roles.join(' · '); else paso();
+}
+
+/* Eventos del sitio */
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-p]'); if (p) { abrirProyecto(p.dataset.p); return; }
+  const f = e.target.closest('[data-f]'); if (f) { filtro=f.dataset.f; document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed', b===f)); pintarProyectos(); return; }
+  const s = e.target.closest('[data-serv]'); if (s) { const o=[...$('cServ').options].find(o=>o.value===s.dataset.serv||o.text===s.dataset.serv); if(o) $('cServ').value=o.value; }
+  if (e.target.closest('[data-cerrar]') || e.target===$('modal')) cerrarModal();
+  if (e.target.closest('#menu a')) $('menu').classList.remove('open');
+});
+document.addEventListener('keydown', e => { if (e.key==='Escape') cerrarModal(); if ((e.key==='Enter'||e.key===' ') && e.target.matches('.hx')) { e.preventDefault(); abrirProyecto(e.target.dataset.p); } });
+$('btnMenu').addEventListener('click', () => $('menu').classList.toggle('open'));
+
+$('formContacto').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, ok = $('okContacto');
+  const d = {nombre:f.nombre.value.trim(), correo:f.correo.value.trim(), telefono:f.telefono.value.trim(), servicio:f.servicio.value, mensaje:f.mensaje.value.trim(), web:f.web.value};
+  if (!d.nombre || !/^\S+@\S+\.\S+$/.test(d.correo) || !d.mensaje) { toast('Completa nombre, un correo válido y tu mensaje.'); return; }
+  if (!$('cAcepto').checked) { toast('Debes autorizar el tratamiento de datos.'); return; }
+  if (d.web) return; // trampa para bots
+  const b = $('btnEnviar'); b.disabled = true;
+  const waTxt = `Hola Oved, soy ${d.nombre}. ${d.servicio?'Me interesa: '+d.servicio+'. ':''}${d.mensaje}`;
+  try {
+    if (API_URL) { await api('contacto', {datos:d}); ok.innerHTML = `¡Gracias, ${esc(d.nombre)}! Recibí tu solicitud y te responderé pronto a ${esc(d.correo)}.`; }
+    else { const L = JSON.parse(lsGet(K_MSG)||'[]'); L.unshift({...d, id:'M'+Date.now(), fecha:new Date().toLocaleString('es-CO'), estado:'nuevo'}); lsSet(K_MSG, JSON.stringify(L));
+      ok.innerHTML = `Modo de prueba: tu mensaje quedó guardado solo en este navegador. Para que me llegue ahora, <a href="${esc(waLink(waTxt))}" target="_blank" rel="noopener">envíalo por WhatsApp</a>.`; }
+    ok.style.display = 'block'; f.reset();
+  } catch(err) { ok.innerHTML = `No se pudo enviar (${esc(err.message)}). Escríbeme por <a href="${esc(waLink(waTxt))}" target="_blank" rel="noopener">WhatsApp</a>.`; ok.style.display='block'; }
+  b.disabled = false;
+});
+
+/* ===================== PANEL ===================== */
+const ESQ = {
+ proyectos:{t:'Proyectos',ic:'capas',col:['nombre','estado','categoria'],campos:[['nombre','Nombre'],['corto','Nombre corto para el panal (máx. 12)'],['categoria','Categoría'],['estado','Estado','estado'],['descripcion','Qué es','area'],['paraQue','Para qué sirve','area'],['tecnologias','Tecnologías (separadas por coma)','lista'],['enlace','Enlace público (https://…)'],['nota','Nota pública sobre el estado'],['faltantes','Datos faltantes (solo se ven en el panel)','area'],['destacado','Proyecto destacado','check']]},
+ servicios:{t:'Servicios',ic:'gestion',col:['titulo','cta'],campos:[['titulo','Título'],['icono','Ícono','icono'],['valor','Valor para el cliente','area'],['incluye','Qué incluye (separado por coma)','lista'],['cta','Texto del botón']]},
+ habilidades:{t:'Habilidades',ic:'ia',col:['titulo','evidencias'],campos:[['titulo','Título'],['icono','Ícono','icono'],['descripcion','Descripción','area'],['evidencias','Evidencias (separadas por coma)','lista']]},
+ trayectoria:{t:'Trayectoria',ic:'formacion',col:['periodo','titulo','tipo'],campos:[['tipo','Tipo','tipo'],['periodo','Periodo'],['titulo','Cargo o estudio'],['lugar','Entidad y lugar'],['detalle','Detalle','area']]}
+};
+let vista = 'resumen', editando = null;
+
+function mostrarPanel(si) { $('sitio').hidden = si; $('panel').hidden = !si; if (si) { window.scrollTo(0,0); token ? pintarAdm() : mostrarLogin(); } }
+function mostrarLogin() { $('vLogin').hidden=false; $('vAdm').hidden=true; $('loginNota').textContent = API_URL ? 'Ingresa la clave configurada en tu Apps Script.' : `Modo de prueba sin servidor. Clave: ${CLAVE_DEMO}. Los cambios se guardan solo en este navegador.`; $('lClave').focus(); }
+$('formLogin').addEventListener('submit', async e => {
+  e.preventDefault(); const c = $('lClave').value;
+  try { if (API_URL) { token=''; const j = await api('login', {clave:c}); token = j.token; } else { if (c!==CLAVE_DEMO) throw new Error('Clave incorrecta'); token='demo'; }
+    try { sessionStorage.setItem('pf_tok', token); } catch(e) {}
+    $('lClave').value=''; pintarAdm(); } catch(err) { toast(err.message); }
+});
+
+function pintarAdm() {
+  $('vLogin').hidden=true; $('vAdm').hidden=false;
+  const it = [['resumen','Resumen','home'],...Object.entries(ESQ).map(([k,v])=>[k,v.t,v.ic]),['perfil','Perfil y contacto','user'],['barakah','Caso Barakah','cultura'],['mensajes','Mensajes','inbox'],['respaldo','Respaldo','save']];
+  $('side').innerHTML = `<a class="logo" href="#inicio">${$('sitio').querySelector('.logo svg').outerHTML}<span>Panel</span></a>` + it.map(([k,t,ic])=>`<button type="button" data-v="${k}" class="${vista===k?'act':''}">${svg(ic)}${t}</button>`).join('') +
+    `<div class="bottom"><button type="button" data-ir="inicio">${svg('eye')}Ver sitio</button><button type="button" data-salir>${svg('out')}Salir</button></div>`;
+  const M = $('main'), modo = `<span class="modo ${API_URL?'real':''}">${API_URL?'Conectado al servidor':'Modo de prueba (solo este navegador)'}</span>`;
+  if (vista==='resumen') {
+    const falt = C.proyectos.filter(p=>p.faltantes);
+    M.innerHTML = `<div class="mtop"><h1>Resumen</h1>${modo}</div>
+      <div class="tarjetas">${[['proyectos','Proyectos'],['servicios','Servicios'],['habilidades','Habilidades'],['trayectoria','Hitos']].map(([k,t])=>`<div class="tj"><b>${C[k].length}</b><span>${t}</span></div>`).join('')}<div class="tj"><b id="nMsg">…</b><span>Mensajes nuevos</span></div></div>
+      <div class="box"><h3 style="margin-bottom:12px">Proyectos con datos por completar</h3>${falt.length?`<table class="tabla stack"><thead><tr><th>Proyecto</th><th>Qué falta</th><th></th></tr></thead><tbody>${falt.map(p=>`<tr><td>${esc(p.nombre)}</td><td>${esc(p.faltantes)}</td><td><button class="ib" data-ed="proyectos" data-id="${esc(p.id)}" aria-label="Editar">${svg('edit')}</button></td></tr>`).join('')}</tbody></table>`:'<p style="color:var(--mut)">Todo completo.</p>'}</div>`;
+    leerMensajes().then(L => { const n=$('nMsg'); if(n) n.textContent = L.filter(m=>m.estado==='nuevo').length; }).catch(()=>{ const n=$('nMsg'); if(n) n.textContent='–'; });
+  } else if (ESQ[vista]) pintarLista(M, modo);
+  else if (vista==='perfil') pintarPerfil(M, modo);
+  else if (vista==='barakah') pintarBarakah(M, modo);
+  else if (vista==='mensajes') pintarMensajes(M, modo);
+  else if (vista==='respaldo') pintarRespaldo(M, modo);
+}
+function pintarLista(M, modo) {
+  const E = ESQ[vista], L = C[vista];
+  if (editando) { pintarForm(M, E, L); return; }
+  const val = (it,k) => k==='estado' ? `<span class="pill" style="color:var(--${esc(it.estado)})">${esc(ESTADOS[it.estado]||it.estado)}</span>` : esc(Array.isArray(it[k])?it[k].join(', '):it[k]);
+  M.innerHTML = `<div class="mtop"><h1>${E.t}</h1>${modo}</div><div class="fila-btn"><button class="btn" type="button" data-nuevo>${svg('plus')}Agregar</button></div>
+    <div class="box">${L.length?`<table class="tabla stack"><thead><tr>${E.col.map(c=>`<th>${esc(E.campos.find(x=>x[0]===c)[1].split(' (')[0])}</th>`).join('')}<th>Acciones</th></tr></thead><tbody>
+    ${L.map((it,i)=>`<tr>${E.col.map((c,ci)=>`<td>${val(it,c)}${ci===0&&it.faltantes?'<br><span class="falta">Datos por completar</span>':''}</td>`).join('')}<td><div class="acc">
+      <button class="ib" data-ed="${vista}" data-id="${esc(it.id)}" aria-label="Editar">${svg('edit')}</button>
+      <button class="ib" data-mov="-1" data-i="${i}" aria-label="Subir" ${i===0?'disabled':''}>${svg('up')}</button>
+      <button class="ib" data-mov="1" data-i="${i}" aria-label="Bajar" ${i===L.length-1?'disabled':''}>${svg('down')}</button>
+      <button class="ib del" data-del="${i}" aria-label="Eliminar">${svg('trash')}</button></div></td></tr>`).join('')}</tbody></table>`:'<p style="color:var(--mut)">Aún no hay elementos.</p>'}</div>`;
+}
+function campoHtml([k,lab,tipo], v) {
+  const id='f_'+k, full = (tipo==='area'||tipo==='lista')?' full':'';
+  if (tipo==='check') return `<div class="full"><label class="chk"><input type="checkbox" id="${id}" ${v?'checked':''}><span>${esc(lab)}</span></label></div>`;
+  let inp;
+  if (tipo==='area') inp = `<textarea id="${id}">${esc(v)}</textarea>`;
+  else if (tipo==='estado') inp = `<select id="${id}">${Object.entries(ESTADOS).map(([a,b])=>`<option value="${a}" ${v===a?'selected':''}>${b}</option>`).join('')}</select>`;
+  else if (tipo==='tipo') inp = `<select id="${id}"><option value="experiencia" ${v!=='formacion'?'selected':''}>Experiencia</option><option value="formacion" ${v==='formacion'?'selected':''}>Formación</option></select>`;
+  else if (tipo==='icono') inp = `<select id="${id}">${['ia','code','auto','gestion','herramientas','ecommerce','cultura','comunicacion','musica','equipo','eventos','formacion','web'].map(a=>`<option ${v===a?'selected':''}>${a}</option>`).join('')}</select>`;
+  else inp = `<input id="${id}" value="${esc(Array.isArray(v)?v.join(', '):v)}">`;
+  if (tipo==='lista') inp = `<textarea id="${id}" style="min-height:70px">${esc((v||[]).join(', '))}</textarea>`;
+  return `<div class="${full}"><label for="${id}">${esc(lab)}</label>${inp}</div>`;
+}
+function pintarForm(M, E, L) {
+  const it = editando.id ? L.find(x=>x.id===editando.id) : {};
+  M.innerHTML = `<div class="mtop"><h1>${editando.id?'Editar':'Nuevo'} · ${E.t}</h1></div>
+    <form class="box" id="formEd"><div class="campos">${E.campos.map(c=>campoHtml(c, it[c[0]] ?? (c[2]==='estado'?'idea':''))).join('')}</div>
+    <div class="fila-btn" style="margin-top:20px"><button class="btn" type="submit">${svg('save')}Guardar</button><button class="btn ghost" type="button" data-cancel>Cancelar</button></div></form>`;
+  $('formEd').addEventListener('submit', async e => { e.preventDefault();
+    const n = editando.id ? it : {id: vista[0]+Date.now().toString(36)};
+    E.campos.forEach(([k,,t]) => { const el=$('f_'+k); n[k] = t==='check' ? el.checked : t==='lista' ? el.value.split(',').map(s=>s.trim()).filter(Boolean) : el.value.trim(); });
+    if (!n[E.campos[0][0]] && !n.titulo && !n.nombre) { toast('Escribe al menos el nombre o título.'); return; }
+    if (!editando.id) L.push(n);
+    try { await guardar(); editando=null; toast('Guardado'); pintarAdm(); } catch(err) { toast(err.message); }
+  });
+}
+function pintarPerfil(M, modo) {
+  const P = C.perfil, F = [['nombre','Nombre completo'],['nombreCorto','Nombre corto (barra superior)'],['roles','Roles que rotan en el encabezado (separados por coma)','lista'],['resumen','Resumen','area'],['ciudad','Ciudad'],['telefono','Teléfono visible'],['whatsapp','WhatsApp (con 57, sin espacios)'],['correo','Correo'],['linkedin','LinkedIn (https://…)'],['mensajeWa','Mensaje inicial de WhatsApp','area']];
+  M.innerHTML = `<div class="mtop"><h1>Perfil y contacto</h1>${modo}</div><form class="box" id="formPerfil"><div class="campos">${F.map(c=>campoHtml(c,P[c[0]])).join('')}</div>
+    <h3 style="margin:24px 0 12px">Cifras destacadas</h3><div class="campos" id="cifrasEd">${(P.cifras||[]).map((c,i)=>`<div><label>Cifra ${i+1}</label><div style="display:flex;gap:8px"><input data-ci="${i}" data-k="valor" value="${esc(c.valor)}" style="width:80px" aria-label="Valor"><input data-ci="${i}" data-k="sufijo" value="${esc(c.sufijo)}" style="width:60px" aria-label="Sufijo"><input data-ci="${i}" data-k="texto" value="${esc(c.texto)}" aria-label="Texto"></div></div>`).join('')}</div>
+    <div class="fila-btn" style="margin-top:20px"><button class="btn" type="submit">${svg('save')}Guardar</button></div></form>`;
+  $('formPerfil').addEventListener('submit', async e => { e.preventDefault();
+    F.forEach(([k,,t]) => { const v=$('f_'+k).value; P[k] = t==='lista' ? v.split(',').map(s=>s.trim()).filter(Boolean) : v.trim(); });
+    P.whatsapp = P.whatsapp.replace(/\D/g,'');
+    document.querySelectorAll('[data-ci]').forEach(el => { P.cifras[el.dataset.ci][el.dataset.k] = el.value.trim(); });
+    try { await guardar(); toast('Perfil guardado'); } catch(err) { toast(err.message); } });
+}
+function pintarBarakah(M, modo) {
+  const B = C.barakah;
+  M.innerHTML = `<div class="mtop"><h1>Caso Barakah</h1>${modo}</div><form class="box" id="formBk"><div class="campos">
+    <div class="full"><label for="bI">Introducción</label><textarea id="bI">${esc(B.intro)}</textarea></div>
+    <div class="full"><label for="bL">Logros (uno por línea)</label><textarea id="bL">${esc(B.logros.join('\n'))}</textarea></div>
+    <div class="full"><label for="bM">Módulos (uno por línea, formato: Título | descripción)</label><textarea id="bM" style="min-height:160px">${esc(B.modulos.map(m=>m.t+' | '+m.d).join('\n'))}</textarea></div></div>
+    <div class="fila-btn" style="margin-top:20px"><button class="btn" type="submit">${svg('save')}Guardar</button></div></form>`;
+  $('formBk').addEventListener('submit', async e => { e.preventDefault();
+    B.intro=$('bI').value.trim(); B.logros=$('bL').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    B.modulos=$('bM').value.split('\n').map(s=>s.trim()).filter(Boolean).map(l=>{const [t,...d]=l.split('|'); return {t:t.trim(), d:d.join('|').trim()};});
+    try { await guardar(); toast('Guardado'); } catch(err) { toast(err.message); } });
+}
+async function leerMensajes() { if (API_URL) return (await api('mensajes')).mensajes || []; return JSON.parse(lsGet(K_MSG)||'[]'); }
+async function pintarMensajes(M, modo) {
+  M.innerHTML = `<div class="mtop"><h1>Mensajes</h1>${modo}</div><div class="box" id="boxMsg">Cargando…</div>`;
+  try { const L = await leerMensajes();
+    $('boxMsg').innerHTML = L.length ? `<table class="tabla stack"><thead><tr><th>Fecha</th><th>Contacto</th><th>Servicio</th><th>Mensaje</th><th>Estado</th></tr></thead><tbody>${L.map(m=>`<tr><td>${esc(m.fecha)}</td><td>${esc(m.nombre)}<br><a href="mailto:${esc(m.correo)}">${esc(m.correo)}</a>${m.telefono?`<br><a href="https://wa.me/${esc(String(m.telefono).replace(/\D/g,'').replace(/^(?=3)/,'57'))}" target="_blank" rel="noopener">${esc(m.telefono)}</a>`:''}</td><td>${esc(m.servicio||'—')}</td><td>${esc(m.mensaje)}</td><td>${m.estado==='nuevo'?`<button class="btn ghost" type="button" data-atender="${esc(m.id)}">Marcar atendido</button>`:'<span class="pill" style="color:var(--produccion)">Atendido</span>'}</td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--mut)">Aún no hay mensajes.</p>';
+  } catch(err) { $('boxMsg').textContent = 'No se pudieron leer los mensajes: ' + err.message; }
+}
+function pintarRespaldo(M, modo) {
+  M.innerHTML = `<div class="mtop"><h1>Respaldo</h1>${modo}</div><div class="box"><p style="color:var(--mut);margin-top:0">Copia este texto para guardar una copia de todo el contenido, o pega una copia anterior y pulsa Restaurar.</p>
+    <textarea id="jsonResp" style="min-height:280px;font:13px/1.4 monospace">${esc(JSON.stringify(C,null,2))}</textarea>
+    <div class="fila-btn" style="margin-top:14px"><button class="btn" type="button" id="bCopiar">Copiar</button><button class="btn ghost" type="button" id="bRest">Restaurar desde el texto</button><button class="btn ghost" type="button" id="bIni">Volver al contenido inicial</button></div></div>`;
+  $('bCopiar').onclick = async () => { try { await navigator.clipboard.writeText($('jsonResp').value); toast('Copiado'); } catch(e) { $('jsonResp').select(); toast('Selecciona y copia con Ctrl+C'); } };
+  $('bRest').onclick = () => pedirConfirmacion('¿Reemplazar todo el contenido por el texto pegado?', async () => { try { C = completar(JSON.parse($('jsonResp').value)); await guardar(); toast('Restaurado'); pintarAdm(); } catch(e) { toast('El texto no es válido: '+e.message); } });
+  $('bIni').onclick = () => pedirConfirmacion('¿Volver al contenido inicial de la hoja de vida? Se perderán tus cambios.', async () => { C = JSON.parse(JSON.stringify(INICIAL)); try { await guardar(); toast('Contenido inicial restaurado'); pintarAdm(); } catch(e) { toast(e.message); } });
+}
+function pedirConfirmacion(txt, si) {
+  $('mCaja').innerHTML = `<h3 id="mTitulo" style="font-size:22px">${esc(txt)}</h3><div class="fila-btn" style="margin-top:22px"><button class="btn" type="button" id="cSi">Sí, continuar</button><button class="btn ghost" type="button" data-cerrar>Cancelar</button></div>`;
+  $('modal').classList.add('on'); $('cSi').onclick = () => { cerrarModal(); si(); };
+}
+$('panel').addEventListener('click', async e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  if (t.dataset.v) { vista=t.dataset.v; editando=null; pintarAdm(); }
+  else if (t.dataset.ir) location.hash = t.dataset.ir;
+  else if (t.hasAttribute('data-salir')) { token=''; try{sessionStorage.removeItem('pf_tok')}catch(e){} location.hash='inicio'; }
+  else if (t.dataset.ed) { vista=t.dataset.ed; editando={id:t.dataset.id}; pintarAdm(); }
+  else if (t.hasAttribute('data-nuevo')) { editando={id:null}; pintarAdm(); }
+  else if (t.hasAttribute('data-cancel')) { editando=null; pintarAdm(); }
+  else if (t.dataset.mov) { const L=C[vista], i=+t.dataset.i, j=i+(+t.dataset.mov); [L[i],L[j]]=[L[j],L[i]]; try{await guardar(); pintarAdm();}catch(err){toast(err.message)} }
+  else if (t.dataset.del) { const L=C[vista], i=+t.dataset.del, nom=L[i].nombre||L[i].titulo; pedirConfirmacion(`¿Eliminar “${nom}”?`, async()=>{ L.splice(i,1); try{await guardar(); toast('Eliminado'); pintarAdm();}catch(err){toast(err.message)} }); }
+  else if (t.dataset.atender) { try { if (API_URL) await api('atender',{id:t.dataset.atender}); else { const L=JSON.parse(lsGet(K_MSG)||'[]'); const m=L.find(x=>x.id===t.dataset.atender); if(m) m.estado='atendido'; lsSet(K_MSG, JSON.stringify(L)); } pintarAdm(); } catch(err) { toast(err.message); } }
+});
+
+/* ===================== ARRANQUE ===================== */
+function ruta() { mostrarPanel(location.hash === '#admin'); }
+window.addEventListener('hashchange', ruta);
+try { token = sessionStorage.getItem('pf_tok') || ''; } catch(e) {}
+if (!API_URL && token && token!=='demo') token='';
+pintarSitio(); ruta();
+cargar().then(() => { pintarSitio(); if (!$('panel').hidden && token) pintarAdm(); });
+}
+</script>
+</body>
+</html>
