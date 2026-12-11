@@ -287,7 +287,7 @@ footer a{color:var(--mut)}
 .wa-flot{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .wa-flot svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2}
 </style>
-<footer><div class="wrap"><span id="pie"></span><span><a href="#proyectos">Proyectos</a> · <a href="#contacto">Contacto</a> · <a href="#admin">Administrar</a></span></div></footer>
+<footer><div class="wrap"><span id="pie"></span><span><a href="#proyectos">Proyectos</a> · <a href="#contacto">Contacto</a> · <a href="#admin" target="_blank" rel="noopener">Administrar</a></span></div></footer>
 <a class="wa-flot" id="waFlot" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.5 4 4.5l1.2-1.2 2 1-.5 1.6c-3.4 0-7-3.6-7-7l1.6-.5 1 2z"/></svg></a>
 
 <style>
@@ -876,7 +876,7 @@ function pedirConfirmacion(txt, si) {
 $('panel').addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.v) { vista=t.dataset.v; editando=null; pintarAdm(); }
-  else if (t.dataset.ir) location.hash = t.dataset.ir;
+  else if (t.dataset.ir) window.open(location.pathname + '#' + t.dataset.ir, '_blank', 'noopener');
   else if (t.hasAttribute('data-salir')) { token=''; try{sessionStorage.removeItem('pf_tok')}catch(e){} location.hash='inicio'; }
   else if (t.dataset.ed) { vista=t.dataset.ed; editando={id:t.dataset.id}; pintarAdm(); }
   else if (t.hasAttribute('data-nuevo')) { editando={id:null}; pintarAdm(); }
