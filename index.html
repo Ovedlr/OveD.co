@@ -174,6 +174,10 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 .proy:hover{transform:translateY(-4px);border-color:var(--acc)}
 .proy .cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .proy small{color:var(--mut);font-size:13px}
+.avance{display:grid;gap:6px}
+.avance .bar{position:relative;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.avance .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2,var(--acc)));box-shadow:0 0 12px var(--acc)}
+.avance span{font-size:12px;color:var(--mut)}
 .proy h3{font-size:22px}
 .proy p{margin:0;color:var(--mut);font-size:15px}
 .proy .mas{color:var(--acc);font-weight:600;font-size:14px;margin-top:auto}
@@ -663,7 +667,7 @@ function pintarSitio() {
 }
 function pintarProyectos() {
   const L = C.proyectos.filter(p => filtro==='todos' || p.estado===filtro);
-  $('listaProyectos').innerHTML = L.length ? L.map(p => `<button type="button" class="proy reveal in" data-p="${esc(p.id)}"><div class="cab"><small>${esc(p.categoria)}</small><span class="pill" style="color:var(--${esc(p.estado)})">${esc(ESTADOS[p.estado]||p.estado)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p><div class="tags">${(p.tecnologias||[]).slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${(p.tecnologias||[]).length>4?`<span class="tag">+${p.tecnologias.length-4}</span>`:''}</div><span class="mas">Ver detalle →</span></button>`).join('') : '<div class="vacio">No hay proyectos con este estado.</div>';
+  $('listaProyectos').innerHTML = L.length ? L.map(p => `<button type="button" class="proy reveal in" data-p="${esc(p.id)}"><div class="cab"><small>${esc(p.categoria)}</small><span class="pill" style="color:var(--${esc(p.estado)})">${esc(ESTADOS[p.estado]||p.estado)}</span></div><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion)}</p>${barraAvance(p)}<div class="tags">${(p.tecnologias||[]).slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${(p.tecnologias||[]).length>4?`<span class="tag">+${p.tecnologias.length-4}</span>`:''}</div><span class="mas">Ver detalle →</span></button>`).join('') : '<div class="vacio">No hay proyectos con este estado.</div>';
 }
 function pintarPanal() {
   const pos = [[110,70],[210,70],[310,70],[160,157],[260,157],[110,244],[210,244],[310,244],[360,157]], r = 54;
@@ -697,15 +701,25 @@ function pintarPanal() {
   const usados = [...new Set(C.proyectos.map(p=>p.estado))];
   $('leyenda').innerHTML = Object.keys(ESTADOS).filter(k=>usados.includes(k)).map(k=>`<span><b style="background:var(--${k});box-shadow:0 0 10px var(--${k})"></b>${ESTADOS[k]}</span>`).join('');
 }
+function avanceValor(v) {
+  if (v===undefined || v===null || String(v).trim()==='') return '';
+  const n = Math.round(Number(v));
+  return isNaN(n) ? '' : Math.min(100, Math.max(0, n));
+}
+function barraAvance(p) {
+  const n = avanceValor(p.avance);
+  return n==='' ? '' : `<div class="avance" role="img" aria-label="Avance ${n} por ciento"><div class="bar"><i style="width:${n}%"></i></div><span>Avance ${n}%</span></div>`;
+}
 function abrirProyecto(id) {
   const p = C.proyectos.find(x=>x.id===id); if (!p) return;
   $('mCaja').innerHTML = `<button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${svg('x')}</button>
     <span class="pill" style="color:var(--${esc(p.estado)})">${esc(ESTADOS[p.estado]||p.estado)}</span>
     <h3 id="mTitulo">${esc(p.nombre)}</h3><small style="color:var(--mut)">${esc(p.categoria)}</small>
+    ${barraAvance(p)}
     <h4>Qué es</h4><p>${esc(p.descripcion)}</p><h4>Para qué sirve</h4><p>${esc(p.paraQue)}</p>
     <h4>Tecnologías</h4><div class="tags">${(p.tecnologias||[]).length?p.tecnologias.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'<span style="color:var(--mut)">Por documentar</span>'}</div>
     ${p.nota?`<h4>Estado actual</h4><p>${esc(p.nota)}</p>`:''}
-    <div class="fila-btn" style="margin-top:24px">${p.enlace?`<a class="btn ghost" href="${esc(p.enlace)}" target="_blank" rel="noopener">${svg('link')}Visitar</a>`:''}<a class="btn" href="#contacto" data-serv="Desarrollo de aplicaciones con IA" data-cerrar>Quiero un proyecto así</a></div>`;
+    <div class="fila-btn" style="margin-top:24px">${p.demo?`<a class="btn ghost" href="${esc(p.demo)}" target="_blank" rel="noopener">${svg('eye')}Ver demo</a>`:''}${p.descarga?`<a class="btn ghost" href="${esc(p.descarga)}" target="_blank" rel="noopener">${svg('link')}Descargar</a>`:''}${p.enlace?`<a class="btn ghost" href="${esc(p.enlace)}" target="_blank" rel="noopener">${svg('link')}Visitar</a>`:''}<a class="btn" href="#contacto" data-serv="Desarrollo de aplicaciones con IA" data-cerrar>Quiero un proyecto así</a></div>`;
   $('modal').classList.add('on'); $('mCaja').querySelector('.cerrar').focus();
 }
 const cerrarModal = () => $('modal').classList.remove('on');
@@ -760,7 +774,7 @@ $('formContacto').addEventListener('submit', async e => {
 
 /* ===================== PANEL ===================== */
 const ESQ = {
- proyectos:{t:'Proyectos',ic:'capas',col:['nombre','estado','categoria'],campos:[['nombre','Nombre'],['corto','Nombre corto para el panal (máx. 12)'],['categoria','Categoría'],['estado','Estado','estado'],['descripcion','Qué es','area'],['paraQue','Para qué sirve','area'],['tecnologias','Tecnologías (separadas por coma)','lista'],['enlace','Enlace público (https://…)'],['nota','Nota pública sobre el estado'],['faltantes','Datos faltantes (solo se ven en el panel)','area'],['destacado','Proyecto destacado','check']]},
+ proyectos:{t:'Proyectos',ic:'capas',col:['nombre','estado','categoria'],campos:[['nombre','Nombre'],['corto','Nombre corto para el panal (máx. 12)'],['categoria','Categoría'],['estado','Estado','estado'],['avance','Avance de desarrollo (0 a 100; déjalo vacío si no aplica)','avance'],['descripcion','Qué es','area'],['paraQue','Para qué sirve','area'],['tecnologias','Tecnologías (separadas por coma)','lista'],['enlace','Enlace público (https://…)'],['demo','Enlace para ver la demo en línea (https://…, opcional)'],['descarga','Enlace de descarga, por ejemplo GitHub Releases (https://…, opcional)'],['nota','Nota pública sobre el estado'],['faltantes','Datos faltantes (solo se ven en el panel)','area'],['destacado','Proyecto destacado','check']]},
  servicios:{t:'Servicios',ic:'gestion',col:['titulo','cta'],campos:[['titulo','Título'],['icono','Ícono','icono'],['valor','Valor para el cliente','area'],['incluye','Qué incluye (separado por coma)','lista'],['cta','Texto del botón']]},
  habilidades:{t:'Habilidades',ic:'ia',col:['titulo','evidencias'],campos:[['titulo','Título'],['icono','Ícono','icono'],['descripcion','Descripción','area'],['evidencias','Evidencias (separadas por coma)','lista']]},
  trayectoria:{t:'Trayectoria',ic:'formacion',col:['periodo','titulo','tipo'],campos:[['tipo','Tipo','tipo'],['periodo','Periodo'],['titulo','Cargo o estudio'],['lugar','Entidad y lugar'],['detalle','Detalle','area']]}
@@ -812,6 +826,7 @@ function campoHtml([k,lab,tipo], v) {
   let inp;
   if (tipo==='area') inp = `<textarea id="${id}">${esc(v)}</textarea>`;
   else if (tipo==='estado') inp = `<select id="${id}">${Object.entries(ESTADOS).map(([a,b])=>`<option value="${a}" ${v===a?'selected':''}>${b}</option>`).join('')}</select>`;
+  else if (tipo==='avance') inp = `<input type="number" min="0" max="100" step="1" id="${id}" value="${v===undefined||v===null?'':esc(v)}">`;
   else if (tipo==='tipo') inp = `<select id="${id}"><option value="experiencia" ${v!=='formacion'?'selected':''}>Experiencia</option><option value="formacion" ${v==='formacion'?'selected':''}>Formación</option></select>`;
   else if (tipo==='icono') inp = `<select id="${id}">${['ia','code','auto','gestion','herramientas','ecommerce','cultura','comunicacion','musica','equipo','eventos','formacion','web'].map(a=>`<option ${v===a?'selected':''}>${a}</option>`).join('')}</select>`;
   else inp = `<input id="${id}" value="${esc(Array.isArray(v)?v.join(', '):v)}">`;
@@ -825,7 +840,7 @@ function pintarForm(M, E, L) {
     <div class="fila-btn" style="margin-top:20px"><button class="btn" type="submit">${svg('save')}Guardar</button><button class="btn ghost" type="button" data-cancel>Cancelar</button></div></form>`;
   $('formEd').addEventListener('submit', async e => { e.preventDefault();
     const n = editando.id ? it : {id: vista[0]+Date.now().toString(36)};
-    E.campos.forEach(([k,,t]) => { const el=$('f_'+k); n[k] = t==='check' ? el.checked : t==='lista' ? el.value.split(',').map(s=>s.trim()).filter(Boolean) : el.value.trim(); });
+    E.campos.forEach(([k,,t]) => { const el=$('f_'+k); n[k] = t==='check' ? el.checked : t==='lista' ? el.value.split(',').map(s=>s.trim()).filter(Boolean) : t==='avance' ? avanceValor(el.value) : el.value.trim(); });
     if (!n[E.campos[0][0]] && !n.titulo && !n.nombre) { toast('Escribe al menos el nombre o título.'); return; }
     if (!editando.id) L.push(n);
     try { await guardar(); editando=null; toast('Guardado'); pintarAdm(); } catch(err) { toast(err.message); }
