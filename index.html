@@ -46,7 +46,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 </style>
 </head>
 <body>
-<div id="boot" aria-hidden="true"><div class="boot-in"><svg viewBox="0 0 120 120" class="boot-hex"><polygon points="60,6 107,33 107,87 60,114 13,87 13,33" fill="none" stroke="#22e1ff" stroke-width="2.5"/><polygon points="60,22 93,41 93,79 60,98 27,79 27,41" fill="none" stroke="#ff3dd8" stroke-width="1.5" stroke-dasharray="6 6"/><text x="60" y="68" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#eef6ff">OD</text></svg><p id="bootTxt">Inicializando OveD.co</p><div class="boot-bar"><i></i></div></div></div>
+<div id="boot" aria-hidden="true"><div class="boot-in"><img src="assets/logo-icono.png" alt="" class="boot-hex" width="110" height="110"><p id="bootTxt">Inicializando OveD.co</p><div class="boot-bar"><i></i></div></div></div>
 <canvas id="red" aria-hidden="true"></canvas>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="progreso" aria-hidden="true"></div>
@@ -382,7 +382,7 @@ body{background:transparent;font-feature-settings:"ss01"}
 #boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#000c0e;transition:opacity .6s,visibility .6s}
 #boot.fuera{opacity:0;visibility:hidden}
 .boot-in{text-align:center}
-.boot-hex{width:110px;height:110px;filter:drop-shadow(0 0 12px #22e1ff);animation:girar 3s linear infinite}
+.boot-hex{width:110px;height:110px;filter:drop-shadow(0 0 12px #22e1ff);animation:girar 3s linear infinite;border-radius:22px}
 .boot-in p{font:600 15px "Space Grotesk",sans-serif;color:var(--acc2);margin:18px 0 12px}
 .boot-bar{width:220px;height:3px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin:auto}
 .boot-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#22e1ff,#ff3dd8);animation:carga 1.4s ease-out forwards;transform-origin:0}
