@@ -59,6 +59,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 .nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font:700 17px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
 .logo svg{width:34px;height:34px}
+.logo-img{height:38px;width:auto;display:block}
 .nav nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav nav a{color:var(--mut);text-decoration:none;padding:10px 10px;border-radius:8px;font-size:15px}
 .nav nav a:hover{color:var(--ink);background:rgba(108,194,255,.08)}
@@ -68,7 +69,7 @@ label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
 </style>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#inicio" aria-label="Inicio"><svg viewBox="0 0 40 40"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#031d42" stroke="#6cc2ff" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#e8f0fb">OD</text></svg><span id="navNombre">OveD.co</span></a>
+    <a class="logo" href="#inicio" aria-label="OveD.co, inicio"><img src="assets/logo-oved.png" alt="OveD.co" class="logo-img" width="1525" height="484"></a>
     <button class="menu" id="btnMenu" aria-label="Abrir menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav id="menu">
       <a href="#servicios">Servicios</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a><a href="#barakah">Caso Barakah</a><a href="#trayectoria">Trayectoria</a>
@@ -638,7 +639,7 @@ async function guardar() {
 const waLink = (txt) => `https://wa.me/${encodeURIComponent(C.perfil.whatsapp)}?text=${encodeURIComponent(txt || C.perfil.mensajeWa)}`;
 function pintarSitio() {
   const P = C.perfil;
-  $('navNombre').textContent = P.nombreCorto; $('hNombre').textContent = P.nombre; $('hNombre').dataset.text = P.nombre; $('hResumen').textContent = P.resumen;
+  if ($('navNombre')) $('navNombre').textContent = P.nombreCorto; $('hNombre').textContent = P.nombre; $('hNombre').dataset.text = P.nombre; $('hResumen').textContent = P.resumen;
   $('hWa').href = waLink(); $('waFlot').href = waLink();
   $('cifras').innerHTML = (P.cifras||[]).map(c => `<div class="cifra"><b data-n="${esc(c.valor)}" data-s="${esc(c.sufijo)}">${esc(c.valor)}${esc(c.sufijo)}</b><span>${esc(c.texto)}</span></div>`).join('');
   $('listaServicios').innerHTML = C.servicios.map(s => `<article class="serv reveal"><div class="ic">${svg(s.icono)}</div><h3>${esc(s.titulo)}</h3><p>${esc(s.valor)}</p><ul>${(s.incluye||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul><a class="btn" href="#contacto" data-serv="${esc(s.titulo)}">${esc(s.cta||'Solicitar')}</a></article>`).join('');
@@ -793,7 +794,7 @@ $('formLogin').addEventListener('submit', async e => {
 function pintarAdm() {
   $('vLogin').hidden=true; $('vAdm').hidden=false;
   const it = [['resumen','Resumen','home'],...Object.entries(ESQ).map(([k,v])=>[k,v.t,v.ic]),['perfil','Perfil y contacto','user'],['barakah','Caso Barakah','cultura'],['mensajes','Mensajes','inbox'],['respaldo','Respaldo','save']];
-  $('side').innerHTML = `<a class="logo" href="#inicio">${$('sitio').querySelector('.logo svg').outerHTML}<span>Panel</span></a>` + it.map(([k,t,ic])=>`<button type="button" data-v="${k}" class="${vista===k?'act':''}">${svg(ic)}${t}</button>`).join('') +
+  $('side').innerHTML = `<a class="logo" href="#inicio"><img src="assets/logo-oved.png" alt="OveD.co" class="logo-img" width="1525" height="484"><span>Panel</span></a>` + it.map(([k,t,ic])=>`<button type="button" data-v="${k}" class="${vista===k?'act':''}">${svg(ic)}${t}</button>`).join('') +
     `<div class="bottom"><button type="button" data-ir="inicio">${svg('eye')}Ver sitio</button><button type="button" data-salir>${svg('out')}Salir</button></div>`;
   const M = $('main'), modo = `<span class="modo ${API_URL?'real':''}">${API_URL?'Conectado al servidor':'Modo de prueba (solo este navegador)'}</span>`;
   if (vista==='resumen') {
